@@ -2,7 +2,7 @@
    PULSO - Data Layer & localStorage Management
    ═══════════════════════════════════════════════════════ */
 
-const SEED_VERSION = 5;
+const SEED_VERSION = 6;
 
 const SEED = {
   users: [
@@ -44,7 +44,13 @@ const SEED = {
   absences: [
     { id: 1, userId: 10, type: 'vacaciones',    startDate: '2026-05-05', endDate: '2026-05-16', days: 10, status: 'approved', date: '2026-04-10', approvedBy: 'María Camila Venegas' },
     { id: 2, userId:  4, type: 'dia_naranja',   startDate: '2026-04-28', endDate: '2026-04-28', days:  1, status: 'pending',  date: '2026-04-20', approvedBy: null },
-    { id: 3, userId: 14, type: 'licencia_luto', startDate: '2026-03-15', endDate: '2026-03-20', days:  5, status: 'approved', date: '2026-03-15', approvedBy: 'Ana María Jiménez' }
+    { id: 3, userId: 14, type: 'licencia_luto', startDate: '2026-03-15', endDate: '2026-03-20', days:  5, status: 'approved', date: '2026-03-15', approvedBy: 'Ana María Jiménez' },
+    { id: 4, userId: 11, type: 'vacaciones',    startDate: '2026-05-27', endDate: '2026-05-27', days:  1, status: 'approved', date: '2026-05-20', approvedBy: 'Ana María Jiménez' },
+    { id: 5, userId: 11, type: 'vacaciones',    startDate: '2026-06-19', endDate: '2026-06-19', days:  1, status: 'approved', date: '2026-05-20', approvedBy: 'Ana María Jiménez' },
+    { id: 6, userId: 16, type: 'vacaciones',    startDate: '2026-06-17', endDate: '2026-06-18', days:  2, status: 'approved', date: '2026-05-20', approvedBy: 'Ana María Jiménez' },
+    { id: 7, userId:  2, type: 'vacaciones',    startDate: '2026-06-23', endDate: '2026-06-26', days:  4, status: 'approved', date: '2026-05-20', approvedBy: 'Ana María Jiménez' },
+    { id: 8, userId: 14, type: 'vacaciones',    startDate: '2026-08-10', endDate: '2026-08-14', days:  5, status: 'approved', date: '2026-05-20', approvedBy: 'Ana María Jiménez' },
+    { id: 9, userId:  3, type: 'vacaciones',    startDate: '2026-08-18', endDate: '2026-08-28', days: 11, status: 'approved', date: '2026-05-20', approvedBy: 'Ana María Jiménez' }
   ],
   sst: {
     modules: [
