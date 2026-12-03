@@ -46,7 +46,7 @@ function handleLogin(e) {
 /* ── Google Login ──────────────────────────────────────── */
 // Para activar: reemplaza el CLIENT_ID con el tuyo desde
 // https://console.cloud.google.com → APIs & Services → Credentials
-const GOOGLE_CLIENT_ID = '662265278503-r92mephgvmenns558n0ecbg303vrmib5.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = '387357931186-lk7m9015ubj9qf2gsvdeu3bqd1smugtq.apps.googleusercontent.com';
 
 function handleGoogleLoginBtn() {
   if (GOOGLE_CLIENT_ID.startsWith('TU_')) {
