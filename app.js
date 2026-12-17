@@ -31,7 +31,7 @@ function handleLogin(e) {
     return;
   }
   if (!user.active) {
-    errEl.textContent = 'Tu cuenta está desactivada. Contacta a RRHH.';
+    errEl.textContent = 'Tu cuenta está desactivada. Contacta a Talento Humano.';
     errEl.classList.remove('hidden');
     return;
   }
@@ -51,7 +51,7 @@ const GOOGLE_CLIENT_ID = '387357931186-lk7m9015ubj9qf2gsvdeu3bqd1smugtq.apps.goo
 function handleGoogleLoginBtn() {
   if (GOOGLE_CLIENT_ID.startsWith('TU_')) {
     const errEl = document.getElementById('login-error');
-    errEl.textContent = 'Google Login aún no está configurado. Usa el formulario de acceso o contacta a RRHH para configurarlo.';
+    errEl.textContent = 'Google Login aún no está configurado. Usa el formulario de acceso o contacta a Talento Humano para configurarlo.';
     errEl.classList.remove('hidden');
     return;
   }
@@ -76,12 +76,12 @@ function handleGoogleCredential(response) {
     const errEl = document.getElementById('login-error');
 
     if (!user) {
-      errEl.textContent = `La cuenta ${email} no está registrada en PULSO. Contacta a RRHH.`;
+      errEl.textContent = `La cuenta ${email} no está registrada en PULSO. Contacta a Talento Humano.`;
       errEl.classList.remove('hidden');
       return;
     }
     if (!user.active) {
-      errEl.textContent = 'Tu cuenta está desactivada. Contacta a RRHH.';
+      errEl.textContent = 'Tu cuenta está desactivada. Contacta a Talento Humano.';
       errEl.classList.remove('hidden');
       return;
     }
@@ -191,8 +191,9 @@ function navigate(view) {
   const labels = {
     home: 'Inicio', certificados: 'Certificados',
     solicitudes: 'Solicitudes', solicitudes_materiales: 'Materiales', solicitudes_viaje: 'Viaje',
-    ausencias: 'Ausencias', sst: 'SST', ciberseguridad: 'Ciberseguridad',
+    ausencias: 'Ausencias', caja_menor: 'Caja Menor', sst: 'SST', ciberseguridad: 'Ciberseguridad',
     pqr: 'PQR', informacion: 'Información Corporativa', perfil: 'Mi Perfil',
+    talento_rol: 'Talento · Mi rol', talento_desarrollo: 'Talento · Mi desarrollo', talento_clima: 'Talento · Clima y cultura', equipo_roles: 'Equipo y roles',
     aprobaciones: 'Aprobaciones', admin: 'Panel de Administración'
   };
   document.getElementById('breadcrumb').textContent = labels[view] || view;
@@ -208,6 +209,7 @@ function navigate(view) {
     ausencias: renderAusencias, caja_menor: renderCajaMenor,
     sst: renderSST, ciberseguridad: renderCiberseguridad,
     pqr: renderPQR, informacion: renderInformacion, perfil: renderPerfil,
+    talento_rol: () => renderMiRol(), talento_desarrollo: () => renderMiDesarrollo(), talento_clima: () => renderClima(), equipo_roles: () => renderEquipo(),
     aprobaciones: renderAprobaciones, admin: renderAdmin
   };
 
@@ -450,7 +452,7 @@ function renderCertificados() {
   const certs = Certificates.forUser(currentUser.id);
   return `
     <div class="page-title">Certificados</div>
-    <div class="page-subtitle">Solicita certificados laborales y de nómina. El área de RR.HH. los procesará en un plazo de 1-3 días hábiles.</div>
+    <div class="page-subtitle">Solicita certificados laborales y de nómina. Coordinación Administrativa los procesará en un plazo de 1-3 días hábiles.</div>
     <div class="grid-2">
       <div class="card">
         <div class="card-header"><h2>Nueva Solicitud</h2></div>
@@ -485,11 +487,9 @@ function renderCertificados() {
             <div class="form-group">
               <label>Motivo de retiro <span class="text-danger">*</span></label>
               <div class="cert-motivo-list">
-                <label class="radio-option"><input type="radio" name="ces_motivo" value="compra_vivienda" onchange="validateCertForm()"> Compra de vivienda</label>
-                <label class="radio-option"><input type="radio" name="ces_motivo" value="mejora_vivienda" onchange="validateCertForm()"> Mejora de vivienda</label>
-                <label class="radio-option"><input type="radio" name="ces_motivo" value="credito_vivienda" onchange="validateCertForm()"> Crédito de vivienda</label>
-                <label class="radio-option"><input type="radio" name="ces_motivo" value="impuesto_predial" onchange="validateCertForm()"> Impuesto predial</label>
-                <label class="radio-option"><input type="radio" name="ces_motivo" value="educacion" onchange="validateCertForm()"> Educación</label>
+                <label class="radio-option"><input type="radio" name="ces_motivo" value="compra_vivienda" onchange="validateCertForm();marcarDocCesantias()"> Compra de vivienda</label>
+                <label class="radio-option"><input type="radio" name="ces_motivo" value="mejora_vivienda" onchange="validateCertForm();marcarDocCesantias()"> Mejora de vivienda</label>
+                <label class="radio-option"><input type="radio" name="ces_motivo" value="educacion" onchange="validateCertForm();marcarDocCesantias()"> Educación</label>
               </div>
             </div>
             <div class="form-group">
@@ -499,6 +499,14 @@ function renderCertificados() {
                 <span id="cert-doc-label">Adjuntar documento de soporte...</span>
               </div>
               <input type="file" id="cert-doc-input" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" onchange="onDocAttached(this)">
+              <div class="ces-nota" role="note">
+                <div class="ces-nota-t">Documentos que debes adjuntar según tu solicitud:</div>
+                <ul>
+                  <li data-motivo="compra_vivienda"><b>Compra de vivienda:</b> documento de preaprobación de tu vivienda.</li>
+                  <li data-motivo="mejora_vivienda"><b>Mejora de vivienda:</b> cotización de los materiales que necesitas.</li>
+                  <li data-motivo="educacion"><b>Educación:</b> soporte o documento de la universidad.</li>
+                </ul>
+              </div>
             </div>
           </div>
 
@@ -566,6 +574,12 @@ function onDocAttached(input) {
   validateCertForm();
 }
 
+// Resalta en la nota el documento que corresponde al motivo elegido
+function marcarDocCesantias() {
+  const m = document.querySelector('input[name="ces_motivo"]:checked');
+  document.querySelectorAll('.ces-nota li').forEach(li => li.classList.toggle('on', !!m && li.dataset.motivo === m.value));
+}
+
 function validateCertForm() {
   const type = document.getElementById('cert-type').value;
   const btn  = document.getElementById('btn-solicitar-cert');
@@ -605,7 +619,7 @@ function submitCert() {
   }
 
   Certificates.add(certData);
-  showToast('Certificado solicitado. RR.HH. lo procesará en 1-3 días hábiles.', 'success');
+  showToast('Certificado solicitado. Coordinación Administrativa lo procesará en 1-3 días hábiles.', 'success');
   navigate('certificados');
 }
 
@@ -658,8 +672,12 @@ Documento generado por PULSO Intranet`;
 /* ══════════════════════════════════════════════════════════
    SOLICITUDES — MATERIALES
 ══════════════════════════════════════════════════════════ */
+/* Lista de materiales de la solicitud en curso: [{ material, cantidad }] */
+let _matLista = [];
+
 function renderSolicitudesMateriales() {
   const reqs = Requests.forUser(currentUser.id).filter(r => r.type === 'materiales');
+  _matLista = [];
   return `
     <div class="page-title">Solicitud de Materiales</div>
     <div class="page-subtitle">Solicita materiales de oficina o equipos. El área Administrativa los gestionará en 1-3 días hábiles.</div>
@@ -667,22 +685,31 @@ function renderSolicitudesMateriales() {
       <div class="card">
         <div class="card-header"><h2>Nueva Solicitud</h2></div>
         <div class="card-body">
-          <div class="form-group">
+          <div class="form-group" id="mat-g-items" data-px-ok="0">
             <label>Materiales a solicitar <span class="text-danger">*</span></label>
-            <textarea id="mat-items" placeholder="Ej: Resma de papel, esferos, marcadores..."></textarea>
+            <div class="mat-panel">
+              <div class="mat-add">
+                <input type="text" id="mat-nuevo" placeholder="Nombre del material" maxlength="80" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarMaterial();}">
+                <input type="number" id="mat-nuevo-qty" min="1" value="1" aria-label="Cantidad" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarMaterial();}">
+                <button type="button" class="btn btn-outline btn-sm" onclick="agregarMaterial()">Agregar</button>
+              </div>
+              <div id="mat-lista" class="mat-lista" aria-live="polite"></div>
+            </div>
           </div>
-          <div class="form-group">
+          <div class="form-group" id="mat-g-qty" data-px-ok="0">
             <label>Cantidad <span class="text-danger">*</span></label>
-            <input type="number" id="mat-qty" placeholder="Ej: 5" min="1">
+            <div id="mat-resumen" class="mat-resumen">Agrega al menos un material con su cantidad.</div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Fecha de recogida en oficina <span class="text-danger">*</span></label>
-              <input type="date" id="mat-pickup">
+              <label>Fecha de entrega en oficina <span class="text-danger">*</span></label>
+              <div class="mat-ayuda">¿Para qué fecha necesitas que los materiales estén disponibles para recogerlos en la oficina?</div>
+              <input type="date" id="mat-pickup" min="${today()}">
             </div>
             <div class="form-group">
-              <label>Fecha de regreso a oficina</label>
-              <input type="date" id="mat-return">
+              <label>Fecha de regreso a la oficina <span class="text-danger">*</span></label>
+              <div class="mat-ayuda">¿Qué día regresas a la oficina?</div>
+              <input type="date" id="mat-return" min="${today()}">
             </div>
           </div>
           <button class="btn btn-primary btn-full" onclick="submitMat()">Enviar Solicitud</button>
@@ -695,7 +722,7 @@ function renderSolicitudesMateriales() {
             <thead><tr><th>Material</th><th>Cant.</th><th>Recogida</th><th>Estado</th></tr></thead>
             <tbody>
               ${reqs.map(r => `<tr>
-                <td>${r.items || r.description || '—'}</td>
+                <td>${r.lista && r.lista.length ? r.lista.map(m => `${esc(m.material)} <b>×${m.cantidad}</b>`).join('<br>') : esc(r.items || r.description || '—')}</td>
                 <td>${r.qty || '—'}</td>
                 <td>${r.pickupDate ? fmtDate(r.pickupDate) : '—'}</td>
                 <td>${statusBadge(r.status)}</td>
@@ -707,19 +734,73 @@ function renderSolicitudesMateriales() {
     </div>`;
 }
 
+function agregarMaterial() {
+  const n = document.getElementById('mat-nuevo');
+  const q = document.getElementById('mat-nuevo-qty');
+  const material = n.value.trim();
+  const cantidad = parseInt(q.value, 10);
+  if (!material) { showToast('Escribe el nombre del material', 'error'); n.focus(); return; }
+  if (!(cantidad >= 1)) { showToast('La cantidad debe ser 1 o más', 'error'); q.focus(); return; }
+  const igual = _matLista.find(m => m.material.toLowerCase() === material.toLowerCase());
+  if (igual) igual.cantidad += cantidad; else _matLista.push({ material, cantidad });
+  n.value = ''; q.value = 1; n.focus();
+  pintarMateriales();
+}
+function cambiarCantidadMaterial(i, valor) {
+  const c = parseInt(valor, 10);
+  if (_matLista[i]) _matLista[i].cantidad = c >= 1 ? c : 0;
+  pintarMateriales(true);
+}
+function quitarMaterial(i) {
+  _matLista.splice(i, 1);
+  pintarMateriales();
+}
+function pintarMateriales(soloResumen) {
+  const lista = document.getElementById('mat-lista');
+  if (!lista) return;
+  if (!soloResumen) {
+    lista.innerHTML = _matLista.length ? `
+      <div class="mat-cab"><span>Material</span><span>Cantidad</span><span></span></div>
+      ${_matLista.map((m, i) => `
+        <div class="mat-item">
+          <span class="mat-nombre">${esc(m.material)}</span>
+          <input type="number" min="1" value="${m.cantidad}" aria-label="Cantidad de ${esc(m.material)}" oninput="cambiarCantidadMaterial(${i}, this.value)">
+          <button type="button" class="mat-quitar" onclick="quitarMaterial(${i})" aria-label="Quitar ${esc(m.material)}"><i class="ph ph-x"></i>Quitar</button>
+        </div>`).join('')}` : '';
+  }
+  const conNombre = _matLista.length > 0;
+  const cantidadesOk = conNombre && _matLista.every(m => m.cantidad >= 1);
+  const total = _matLista.reduce((t, m) => t + (m.cantidad || 0), 0);
+  document.getElementById('mat-g-items').dataset.pxOk = conNombre ? '1' : '0';
+  document.getElementById('mat-g-qty').dataset.pxOk = cantidadesOk ? '1' : '0';
+  document.getElementById('mat-resumen').innerHTML = !conNombre
+    ? 'Agrega al menos un material con su cantidad.'
+    : cantidadesOk
+      ? `<b>${total}</b> ${total === 1 ? 'unidad' : 'unidades'} en <b>${_matLista.length}</b> ${_matLista.length === 1 ? 'material' : 'materiales'}. Puedes ajustar cada cantidad en la lista.`
+      : '<span class="text-danger">Revisa las cantidades: cada material necesita 1 o más.</span>';
+  lista.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
 function submitMat() {
-  const items  = document.getElementById('mat-items').value.trim();
-  const qty    = document.getElementById('mat-qty').value;
   const pickup = document.getElementById('mat-pickup').value;
-  if (!items || !qty || !pickup) { showToast('Completa los campos obligatorios', 'error'); return; }
+  const ret    = document.getElementById('mat-return').value;
+  if (!_matLista.length) { showToast('Agrega al menos un material', 'error'); return; }
+  if (_matLista.some(m => !(m.cantidad >= 1))) { showToast('Cada material necesita una cantidad de 1 o más', 'error'); return; }
+  if (!pickup) { showToast('Indica la fecha de entrega en oficina', 'error'); return; }
+  if (!ret) { showToast('Indica la fecha de regreso a la oficina', 'error'); return; }
+  if (pickup < today()) { showToast('La fecha de entrega no puede ser anterior a hoy', 'error'); return; }
+  if (ret < today()) { showToast('La fecha de regreso no puede ser anterior a hoy', 'error'); return; }
+  const lista = _matLista.map(m => ({ material: m.material, cantidad: m.cantidad }));
+  const items = lista.map(m => `${m.material} ×${m.cantidad}`).join(', ');
   Requests.add({
     userId: currentUser.id, type: 'materiales',
-    items, qty: parseInt(qty),
+    lista, items, qty: lista.reduce((t, m) => t + m.cantidad, 0),
     pickupDate:  pickup,
-    returnDate:  document.getElementById('mat-return').value || null,
+    returnDate:  ret,
     description: items,
     status: 'pending', date: today()
   });
+  _matLista = [];
   showToast('Solicitud de materiales enviada. El área Administrativa la revisará.', 'success');
   navigate('solicitudes_materiales');
 }
@@ -755,8 +836,8 @@ function renderSolicitudesViaje() {
               <input type="date" id="viaje-start">
             </div>
             <div class="form-group">
-              <label>Horario deseado de salida</label>
-              <select id="viaje-h-start"><option value="">Sin preferencia</option>${horariosOpts}</select>
+              <label>Horario deseado de salida <span class="text-danger">*</span></label>
+              <select id="viaje-h-start"><option value="">Selecciona un horario</option>${horariosOpts}</select>
             </div>
           </div>
           <div class="form-row">
@@ -765,19 +846,19 @@ function renderSolicitudesViaje() {
               <input type="date" id="viaje-end">
             </div>
             <div class="form-group">
-              <label>Horario deseado de regreso</label>
-              <select id="viaje-h-end"><option value="">Sin preferencia</option>${horariosOpts}</select>
+              <label>Horario deseado de regreso <span class="text-danger">*</span></label>
+              <select id="viaje-h-end"><option value="">Selecciona un horario</option>${horariosOpts}</select>
             </div>
           </div>
           <div class="form-group">
-            <label>Requerimiento de hotel</label>
+            <label>Requerimiento de hotel <span class="text-danger">*</span></label>
             <div class="viaje-hotel-row">
-              <label class="radio-option"><input type="radio" name="viaje-hotel" value="no" checked onchange="onHotelChange()"> No requiere</label>
+              <label class="radio-option"><input type="radio" name="viaje-hotel" value="no" onchange="onHotelChange()"> No requiere</label>
               <label class="radio-option"><input type="radio" name="viaje-hotel" value="si" onchange="onHotelChange()"> Sí requiere</label>
             </div>
           </div>
-          <div class="form-group">
-            <label>Zona de preferencia <span class="text-muted">(opcional)</span></label>
+          <div class="form-group hidden" id="viaje-zona-group">
+            <label>Zona de preferencia del hotel <span class="text-danger">*</span></label>
             <input type="text" id="viaje-zona" placeholder="Ej: Norte de la ciudad, centro histórico...">
           </div>
           <div class="form-row">
@@ -786,8 +867,9 @@ function renderSolicitudesViaje() {
               <input type="number" id="viaje-n" value="1" min="1">
             </div>
             <div class="form-group">
-              <label>¿Quién asume los costos?</label>
+              <label>¿Quién asume los costos? <span class="text-danger">*</span></label>
               <select id="viaje-costs">
+                <option value="">Selecciona</option>
                 <option value="haptica">Háptica</option>
                 <option value="cliente">Cliente</option>
               </select>
@@ -815,7 +897,13 @@ function renderSolicitudesViaje() {
     </div>`;
 }
 
-function onHotelChange() { /* zona always visible */ }
+function onHotelChange() {
+  // La zona del hotel solo se pide (y es obligatoria) cuando se requiere hotel
+  const si = document.querySelector('input[name="viaje-hotel"]:checked')?.value === 'si';
+  const g = document.getElementById('viaje-zona-group');
+  if (g) g.classList.toggle('hidden', !si);
+  if (!si) { const z = document.getElementById('viaje-zona'); if (z) z.value = ''; }
+}
 
 function submitViaje() {
   const cod   = document.getElementById('viaje-cod').value.trim();
@@ -823,8 +911,15 @@ function submitViaje() {
   const start = document.getElementById('viaje-start').value;
   const end   = document.getElementById('viaje-end').value;
   const n     = document.getElementById('viaje-n').value;
-  if (!cod || !dest || !start || !end || !n) { showToast('Completa todos los campos obligatorios', 'error'); return; }
-  const hotelVal = document.querySelector('input[name="viaje-hotel"]:checked')?.value || 'no';
+  const hS = document.getElementById('viaje-h-start').value;
+  const hE = document.getElementById('viaje-h-end').value;
+  const hotelVal = document.querySelector('input[name="viaje-hotel"]:checked')?.value || '';
+  const zona = document.getElementById('viaje-zona').value.trim();
+  const costos = document.getElementById('viaje-costs').value;
+  if (!cod || !dest || !start || !hS || !end || !hE || !hotelVal || !(parseInt(n) >= 1) || !costos || (hotelVal === 'si' && !zona)) {
+    showToast('Completa todos los campos obligatorios', 'error'); return;
+  }
+  if (end < start) { showToast('La fecha de regreso no puede ser anterior a la de salida', 'error'); return; }
   Requests.add({
     userId: currentUser.id, type: 'viaje',
     codigoProyecto: cod,
@@ -850,14 +945,14 @@ function renderAusencias() {
   const absences = Absences.forUser(currentUser.id);
   return `
     <div class="page-title">Ausencias</div>
-    <div class="page-subtitle">Solicita vacaciones, licencias y días especiales. RR.HH. procesará tu solicitud en 1-3 días hábiles.</div>
+    <div class="page-subtitle">Solicita vacaciones, licencias y días especiales. Coordinación Administrativa procesará tu solicitud en 1-3 días hábiles.</div>
 
     <div class="grid-2">
       <div class="card">
         <div class="card-header"><h2>Nueva Solicitud de Ausencia</h2></div>
         <div class="card-body">
           <div class="form-group">
-            <label>Tipo de ausencia</label>
+            <label>Tipo de ausencia <span class="text-danger">*</span></label>
             <select id="abs-type" onchange="onAbsTypeChange()">
               <option value="vacaciones">Vacaciones</option>
               <option value="dia_naranja">Día Naranja</option>
@@ -1401,7 +1496,7 @@ function renderPQR() {
               <input type="checkbox" id="pqr-anon" onchange="toggleAnon()">
               <div>
                 <div class="font-semibold">Enviar de forma anónima</div>
-                <div class="text-sm text-muted">Tu identidad no será revelada al equipo de RRHH</div>
+                <div class="text-sm text-muted">Tu identidad no será revelada al equipo administrativo</div>
               </div>
             </div>
           </div>
@@ -1452,7 +1547,7 @@ function submitPQR() {
   const body = document.getElementById('pqr-body').value.trim();
   if (!subject || !body) { showToast('Completa todos los campos', 'error'); return; }
   PQR.add({ userId: anon ? null : currentUser.id, anonymous: anon, type, subject, body, status: 'pendiente', date: today() });
-  showToast('PQR enviada correctamente. RRHH la revisará pronto.', 'success');
+  showToast('PQR enviada correctamente. La revisaremos pronto.', 'success');
   navigate('pqr');
 }
 
@@ -1577,9 +1672,9 @@ function renderPerfil() {
           </div>
         </div>
 
-        <!-- Columna derecha: Progreso de Formación -->
+        <!-- Columna derecha: Progreso de SGI-Formación -->
         <div class="card">
-          <div class="card-header"><h2>Progreso de Formación</h2></div>
+          <div class="card-header"><h2>Progreso de SGI-Formación</h2></div>
           <div class="card-body">
             <div class="mb-4">
               <div class="progress-label"><span>SST</span><span>${Progress.pct(u.id,'sst',DB.get('sst').modules)}%</span></div>
@@ -2132,7 +2227,7 @@ function viewReqDetail(id) {
   const body = r.type === 'materiales' ? `
     <div class="profile-field"><span class="profile-field-label">Colaborador</span><span>${user.name}</span></div>
     <div class="profile-field"><span class="profile-field-label">Materiales</span><span>${r.items || r.description || '—'}</span></div>
-    <div class="profile-field"><span class="profile-field-label">Cantidad</span><span>${r.qty || '—'}</span></div>
+    <div class="profile-field"><span class="profile-field-label">Cantidad total</span><span>${r.qty || '—'}</span></div>
     <div class="profile-field"><span class="profile-field-label">Fecha de recogida</span><span>${r.pickupDate ? fmtDate(r.pickupDate) : '—'}</span></div>
     <div class="profile-field"><span class="profile-field-label">Fecha de regreso</span><span>${r.returnDate ? fmtDate(r.returnDate) : '—'}</span></div>
     <div class="profile-field"><span class="profile-field-label">Solicitado</span><span>${fmtDate(r.date)}</span></div>` : `

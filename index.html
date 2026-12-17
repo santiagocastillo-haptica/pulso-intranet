@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PULSO - Intranet Háptica</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="talento.css">
+  <link rel="stylesheet" href="rediseno.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
 </head>
 <body>
@@ -105,7 +107,21 @@
         <span class="nav-label">Caja Menor</span>
       </a>
 
-      <div class="nav-section-label">FORMACIÓN</div>
+      <div class="nav-section-label nav-section-talento">TALENTO</div>
+      <a class="nav-item" data-view="talento_rol" onclick="navigate('talento_rol')">
+        <i class="ph ph-identification-badge nav-icon"></i>
+        <span class="nav-label">Mi rol</span>
+      </a>
+      <a class="nav-item" data-view="talento_desarrollo" onclick="navigate('talento_desarrollo')">
+        <i class="ph ph-plant nav-icon"></i>
+        <span class="nav-label">Mi desarrollo</span>
+      </a>
+      <a class="nav-item" data-view="talento_clima" onclick="navigate('talento_clima')">
+        <i class="ph ph-compass nav-icon"></i>
+        <span class="nav-label">Clima y cultura</span>
+      </a>
+
+      <div class="nav-section-label">SGI-FORMACIÓN</div>
       <a class="nav-item" data-view="sst" onclick="navigate('sst')">
         <i class="ph ph-shield-check nav-icon"></i>
         <span class="nav-label">SST</span>
@@ -119,6 +135,10 @@
       <a class="nav-item" data-view="pqr" onclick="navigate('pqr')">
         <i class="ph ph-chat-circle-text nav-icon"></i>
         <span class="nav-label">PQR</span>
+      </a>
+      <a class="nav-item" data-view="equipo_roles" onclick="navigate('equipo_roles')">
+        <i class="ph ph-tree-structure nav-icon"></i>
+        <span class="nav-label">Equipo y roles</span>
       </a>
       <a class="nav-item" data-view="informacion" onclick="navigate('informacion')">
         <i class="ph ph-buildings nav-icon"></i>
@@ -190,5 +210,9 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="talento.js"></script>
+<script src="semaforo.js"></script>
+<script src="rediseno.js"></script>
+<script src="experiencias.js"></script>
 </body>
 </html>
