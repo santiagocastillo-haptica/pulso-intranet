@@ -454,14 +454,17 @@ renderHome = function () {
   const portada = `
     <section class="px-portada" aria-label="Bienvenida">
       <div class="px-portada-txt">
-        <span class="px-fecha">${dias[ahora.getDay()]} ${ahora.getDate()} de ${meses[ahora.getMonth()]}</span>
-        <h1><span>${saludo},</span> ${esc(u.name.split(' ')[0])}.</h1>
-        <p class="px-meta">${esc(u.cargo || '')}</p>
+        <span class="px-fecha"><i aria-hidden="true"></i>${dias[ahora.getDay()]} ${ahora.getDate()} de ${meses[ahora.getMonth()]}</span>
+        <h1><span>${saludo},</span>${esc(u.name.split(' ')[0])}<em aria-hidden="true">.</em></h1>
+        <i class="px-rail" aria-hidden="true"></i>
+        ${u.cargo ? `<p class="px-meta">${esc(u.cargo)}</p>` : ''}
       </div>
       <div class="px-portada-art" aria-hidden="true">
-        <svg viewBox="0 0 220 150" preserveAspectRatio="xMaxYMid slice">
-          <circle class="px-float" cx="120" cy="70" r="52" fill="#fff" opacity=".18"/>
-          <circle class="px-float" cx="168" cy="96" r="22" fill="#fff" opacity=".9" style="animation-delay:120ms"/>
+        <svg viewBox="0 0 240 150" preserveAspectRatio="xMaxYMid meet">
+          <rect class="px-float" x="132" y="18" width="92" height="92" fill="#F2F5F5"/>
+          <circle class="px-float" cx="150" cy="78" r="46" fill="none" stroke="#FA4616" stroke-width="2.5" style="animation-delay:80ms"/>
+          <circle class="px-float" cx="118" cy="104" r="22" fill="#003237" style="animation-delay:160ms"/>
+          <circle class="px-float" cx="196" cy="40" r="6" fill="#FA4616" style="animation-delay:240ms"/>
         </svg>
       </div>
     </section>
@@ -557,22 +560,8 @@ renderEncuestaClima = function () {
   });
 })();
 
-/* ── Ingreso: portada de marca ─────────────────────────────── */
-(function pxIngreso() {
-  const bg = document.querySelector('.login-bg');
-  if (!bg || bg.querySelector('.px-login-word')) return;
-  bg.innerHTML = `
-    <svg class="px-login-art" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <circle cx="600" cy="220" r="260" fill="#fff" opacity=".14"/>
-      <circle cx="380" cy="430" r="170" fill="${PX.v}" opacity=".2"/>
-      <rect x="700" y="0" width="100" height="800" fill="${PX.v}"/>
-      <rect x="700" y="560" width="100" height="240" fill="${PX.m}"/>
-      <circle cx="560" cy="330" r="22" fill="${PX.v}"/>
-      ${pxPad(560, 360, 60, 12, PX.v, 300)}
-    </svg>
-    <div class="px-login-word">PULSO</div>
-    <div class="px-login-tag"><b>Historias</b> <span>con</span> <b>tacto</b></div>`;
-})();
+/* El login conserva el diseño aprobado: esta capa no lo modifica. */
+
 
 /* ── Menú: frentes plegables ────────────────────────────────── */
 // Cada frente se puede plegar y desplegar; el frente donde está el
